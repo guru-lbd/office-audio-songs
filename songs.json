@@ -1,0 +1,8 @@
+---
+layout: null
+---
+{% assign kinds = ".mp3 .m4a .aac .flac .wav .ogg" | split: " " %}{
+{% for folder in site.song_folders %}{% assign start = "/" | append: folder | append: "/" %}{% assign n = 0 %}{{ folder | jsonify }}: [{% for f in site.static_files %}{% assign kind = f.extname | downcase %}{% assign from = f.path | split: f.name | first %}{% if from == start and kinds contains kind %}{% if n > 0 %},{% endif %}
+  {{ f.name | jsonify }}{% assign n = n | plus: 1 %}{% endif %}{% endfor %}]{% unless forloop.last %},
+{% endunless %}{% endfor %}
+}
