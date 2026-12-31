@@ -1,0 +1,6 @@
+---
+layout: null
+---
+{% assign kinds = ".mp3 .m4a .aac .flac .wav .ogg .gitkeep" | split: " " %}{% assign n = 0 %}[{% for f in site.static_files %}{% assign p = f.path | split: "/" %}{% assign kind = f.extname | downcase %}{% if f.name == ".gitkeep" %}{% assign kind = ".gitkeep" %}{% endif %}{% assign ok = false %}{% if p[1] == "Songs" and p.size > 3 %}{% assign ok = true %}{% elsif site.song_folders contains p[1] and p.size == 3 %}{% assign ok = true %}{% endif %}{% if ok and kinds contains kind %}{% if n > 0 %},{% endif %}
+  {{ f.path | remove_first: "/" | jsonify }}{% assign n = n | plus: 1 %}{% endif %}{% endfor %}
+]

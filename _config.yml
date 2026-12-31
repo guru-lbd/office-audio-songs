@@ -1,3 +1,6 @@
 title: Office Audio songs
 description: Songs for the Office Audio app
+# For the app up to version 0.11.1
 song_folders: [Calm, Event]
+# Also list folders without songs
+include: [".gitkeep"]
